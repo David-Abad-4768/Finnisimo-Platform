@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>finnisimo-platform — Programmatic Video Production & API | SoftFinn</title>
+    <meta
+      name="description"
+      content="Programmatic video production and APIs for AI-assisted promotional videos, documentaries, and multi-format brand media that don't look AI-generated. Built by SoftFinn."
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/branding/SF_Rev1_Transparent-02.png"
+    />
+    <link rel="apple-touch-icon" href="/branding/SF_Rev1-02.jpg" />
+    <meta
+      property="og:title"
+      content="finnisimo-platform — Programmatic Video Production & API | SoftFinn"
+    />
+    <meta
+      property="og:description"
+      content="Commercial engine and Developer API for promotional videos, AI-assisted documentaries, and 16:9 / 9:16 brand media."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/branding/SF_Rev1-01.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="finnisimo-platform — Programmatic Video Production & API | SoftFinn"
+    />
+    <meta
+      name="twitter:description"
+      content="Programmatic video production and APIs for AI-assisted videos that don't look AI-generated."
+    />
+    <meta name="twitter:image" content="/branding/SF_Rev1-01.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      ;(function () {
+        try {
+          var storedTheme = localStorage.getItem('finnisimo-theme')
+          var isDark = storedTheme ? storedTheme === 'dark' : true
+          if (isDark) {
+            document.documentElement.classList.add('dark')
+          } else {
+            document.documentElement.classList.remove('dark')
+          }
+          var storedLang = localStorage.getItem('finnisimo-lang')
+          if (storedLang === 'es' || storedLang === 'en') {
+            document.documentElement.lang = storedLang
+          }
+        } catch (_) {}
+      })()
+    </script>
+  </head>
+  <body class="bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#2E7BFF]/20 selection:text-[#0F172A] dark:bg-[#060A14] dark:text-[#F8FAFC] dark:selection:bg-[#2E7BFF]/30 dark:selection:text-[#FFFFFF]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

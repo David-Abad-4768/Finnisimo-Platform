@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build & cache outputs
+dist/
+.output/
+.vite/
+.tanstack/
+.cache/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Archives, logs & OS files
+*.zip
+*.log
+.DS_Store
+*.local
+
+# Nested Remotion source scaffolding & broken symlinks inside public/samples/video/
+public/samples/video/*/public
+public/samples/video/*/src/
+public/samples/video/*/docs/
+public/samples/video/*/context_toon/
+public/samples/video/*/.claude/
+public/samples/video/*/.agents/
+public/samples/video/*/*.yaml
+public/samples/video/*/*.json
+public/samples/video/*/*.md
+public/samples/video/*/*.ts
+public/samples/video/*/*.mjs
+public/samples/video/*/.gitignore
+public/samples/video/*/.npmrc
+public/samples/video/*/.prettierrc
+public/samples/video/*/.antigravityignore
+public/branding/SF_Rev1-03.jpg
