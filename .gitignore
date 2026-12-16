@@ -11,7 +11,9 @@ dist/
 
 # Environment variables
 .env
+.env.local
 .env.*
+.env.*.local
 !.env.example
 
 # Archives, logs & OS files

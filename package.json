@@ -11,7 +11,8 @@
     "build": "vite build && tsc --noEmit",
     "preview": "vite preview --host 0.0.0.0 --port ${PORT:-3000}",
     "start": "vite preview --host 0.0.0.0 --port ${PORT:-3000}",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "deploy": "bash scripts/deploy.sh"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.121.0",
