@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { Check, Copy } from 'lucide-react'
+import { copyToClipboard } from '@/utils/clipboard'
 
 interface JsonCodeBlockProps {
   data: Record<string, unknown>
@@ -79,25 +80,23 @@ export function JsonCodeBlock({
   const lines = useMemo(() => formatted.split('\n'), [formatted])
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(formatted)
+    const ok = await copyToClipboard(formatted)
+    if (ok) {
       setCopied(true)
       window.setTimeout(() => setCopied(false), 1800)
-    } catch {
-      // Clipboard API unavailable
     }
   }
 
   return (
-    <div className="studio-card overflow-hidden rounded-xl">
-      <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 dark:border-[#D6E2FF]/10 dark:bg-[#0B1224]">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-[#19295A] dark:text-[#D6E2FF]">
+    <div className="studio-card w-full max-w-full overflow-hidden rounded-xl">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 dark:border-[#D6E2FF]/10 dark:bg-[#0B1224]">
+        <span className="min-w-0 break-all font-mono text-[11px] uppercase tracking-wider text-[#19295A] dark:text-[#D6E2FF]">
           {label}
         </span>
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-2.5 py-1 font-mono text-[11px] text-[#0F172A] transition-colors duration-150 hover:border-[#2E7BFF] dark:border-[#D6E2FF]/12 dark:bg-[#111C38] dark:text-[#D6E2FF]"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-2.5 py-1 font-mono text-[11px] text-[#0F172A] transition-colors duration-150 hover:border-[#2E7BFF] dark:border-[#D6E2FF]/12 dark:bg-[#111C38] dark:text-[#D6E2FF]"
         >
           {copied ? (
             <>
@@ -118,7 +117,7 @@ export function JsonCodeBlock({
 
       <div
         data-lenis-prevent
-        className="overflow-x-auto bg-[#F8FAFC] p-4 dark:bg-[#070C18]"
+        className="w-full max-w-full overflow-x-auto bg-[#F8FAFC] p-4 dark:bg-[#070C18]"
       >
         <pre className="font-mono text-xs leading-relaxed">
           <code>

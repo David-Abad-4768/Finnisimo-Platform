@@ -8,6 +8,7 @@ import {
 } from '@/components/ScrollReveal'
 import { SpotlightCard } from '@/components/SpotlightCard'
 import { useLanguage } from '@/context/LanguageProvider'
+import { copyToClipboard } from '@/utils/clipboard'
 
 export type DeploymentMode = 'cloud' | 'local'
 
@@ -69,31 +70,29 @@ export function DeploymentSovereigntySection({
     mode === 'cloud' ? CLOUD_QUICKSTART_SNIPPET : LOCAL_ONPREM_SNIPPET
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(activeSnippet)
+    const ok = await copyToClipboard(activeSnippet)
+    if (ok) {
       setCopied(true)
       window.setTimeout(() => setCopied(false), 1800)
-    } catch {
-      // Clipboard unavailable
     }
   }
 
   return (
     <section
       id="deployment"
-      className="scroll-mt-20 border-b border-[#E2E8F0]/80 py-20 sm:py-24 dark:border-[#D6E2FF]/10"
+      className="scroll-mt-20 border-b border-[#E2E8F0]/80 py-14 sm:py-24 dark:border-[#D6E2FF]/10"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header + Mode Switcher */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-5 sm:gap-6 lg:flex-row lg:items-end">
           <SectionReveal className="max-w-3xl space-y-3">
             <p className="font-mono text-xs font-medium uppercase tracking-wider text-[#2E7BFF] dark:text-[#60A5FA]">
               {dep.eyebrow}
             </p>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl dark:text-[#F8FAFC]">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] sm:text-4xl dark:text-[#F8FAFC]">
               {dep.heading}
             </h2>
-            <p className="text-base leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+            <p className="text-sm leading-relaxed text-[#475569] sm:text-base dark:text-[#94A3B8]">
               {dep.description}
             </p>
           </SectionReveal>
@@ -101,7 +100,7 @@ export function DeploymentSovereigntySection({
           <div
             role="tablist"
             aria-label={dep.switchLabel}
-            className="inline-flex rounded-xl border border-[#CBD5E1] bg-[#FFFFFF] p-1 font-mono text-xs dark:border-[#D6E2FF]/15 dark:bg-[#0C1326]"
+            className="flex w-full flex-col rounded-xl border border-[#CBD5E1] bg-[#FFFFFF] p-1 font-mono text-xs sm:inline-flex sm:w-auto sm:flex-row dark:border-[#D6E2FF]/15 dark:bg-[#0C1326]"
           >
             {(
               [
@@ -117,7 +116,7 @@ export function DeploymentSovereigntySection({
                   type="button"
                   aria-selected={active}
                   onClick={() => setMode(id)}
-                  className={`relative inline-flex items-center gap-2 rounded-lg px-3.5 py-2 transition-colors duration-150 ${
+                  className={`relative inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3.5 py-2 transition-colors duration-150 sm:min-h-0 ${
                     active
                       ? 'text-[#FFFFFF]'
                       : 'text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
@@ -139,12 +138,12 @@ export function DeploymentSovereigntySection({
         </div>
 
         {/* Side-by-Side Comparison Cards */}
-        <StaggerGrid className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <StaggerGrid className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-6 lg:grid-cols-2">
           {/* Option A: SoftFinn Managed Cloud API */}
-          <StaggerItem>
+          <StaggerItem className="min-w-0">
             <SpotlightCard
               onClick={() => setMode('cloud')}
-              className={`flex h-full cursor-pointer flex-col justify-between rounded-xl p-6 sm:p-7 ${
+              className={`flex h-full cursor-pointer flex-col justify-between rounded-xl p-4 sm:p-6 lg:p-7 ${
                 mode === 'cloud'
                   ? 'ring-1 ring-[#2E7BFF]/65 dark:ring-[#60A5FA]/60'
                   : ''
@@ -193,10 +192,10 @@ export function DeploymentSovereigntySection({
           </StaggerItem>
 
           {/* Option B: Local / On-Premise Sovereign Edition */}
-          <StaggerItem>
+          <StaggerItem className="min-w-0">
             <SpotlightCard
               onClick={() => setMode('local')}
-              className={`flex h-full cursor-pointer flex-col justify-between rounded-xl p-6 sm:p-7 ${
+              className={`flex h-full cursor-pointer flex-col justify-between rounded-xl p-4 sm:p-6 lg:p-7 ${
                 mode === 'local'
                   ? 'ring-1 ring-[#2E7BFF]/65 dark:ring-[#60A5FA]/60'
                   : ''
@@ -299,7 +298,7 @@ export function DeploymentSovereigntySection({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-x-auto bg-[#F8FAFC]/80 p-5 dark:bg-[#060A14]/90"
+              className="w-full max-w-full overflow-x-auto bg-[#F8FAFC]/80 p-4 sm:p-5 dark:bg-[#060A14]/90"
             >
               <pre className="font-mono text-xs leading-relaxed text-[#0F172A] dark:text-[#D6E2FF]">
                 <code>

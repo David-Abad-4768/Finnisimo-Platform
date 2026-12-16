@@ -24,7 +24,7 @@ export function LongFormCinemaShowcase() {
   const { locale, t } = useLanguage()
   const [selectedId, setSelectedId] = useState(REAL_LONG_FORM_OUTPUTS[0]!.id)
   const [isPlaying, setIsPlaying] = useState(false)
-  const [isMuted, setIsMuted] = useState(false)
+  const [isMuted, setIsMuted] = useState(true)
   const videoRef = useRef<HTMLVideoElement | null>(null)
 
   const activeProject =
@@ -33,7 +33,7 @@ export function LongFormCinemaShowcase() {
 
   useEffect(() => {
     setIsPlaying(false)
-    setIsMuted(false)
+    setIsMuted(true)
   }, [selectedId])
 
   const handleTogglePlay = () => {
@@ -97,7 +97,7 @@ export function LongFormCinemaShowcase() {
                   type="button"
                   onClick={handleTogglePlay}
                   aria-label={isPlaying ? t.examples.pauseLabel : t.examples.playLabel}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A] transition-colors duration-150 hover:border-[#2E7BFF] dark:border-[#D6E2FF]/12 dark:bg-[#111C38] dark:text-[#D6E2FF]"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A] transition-colors duration-150 hover:border-[#2E7BFF] sm:h-7 sm:w-7 dark:border-[#D6E2FF]/12 dark:bg-[#111C38] dark:text-[#D6E2FF]"
                 >
                   {isPlaying ? (
                     <Pause className="h-3.5 w-3.5" aria-hidden="true" />
@@ -109,7 +109,7 @@ export function LongFormCinemaShowcase() {
                   type="button"
                   onClick={handleToggleMute}
                   aria-label={isMuted ? t.examples.unmuteLabel : t.examples.muteLabel}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A] transition-colors duration-150 hover:border-[#2E7BFF] dark:border-[#D6E2FF]/12 dark:bg-[#111C38] dark:text-[#D6E2FF]"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A] transition-colors duration-150 hover:border-[#2E7BFF] sm:h-7 sm:w-7 dark:border-[#D6E2FF]/12 dark:bg-[#111C38] dark:text-[#D6E2FF]"
                 >
                   {isMuted ? (
                     <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
@@ -122,7 +122,7 @@ export function LongFormCinemaShowcase() {
           </div>
 
           {/* 16:9 Video Frame */}
-          <div className="relative aspect-video w-full bg-[#060A14]">
+          <div className="relative aspect-video w-full overflow-hidden bg-[#060A14]">
             {activeProject.videoSrc ? (
               <>
                 <video
@@ -132,6 +132,7 @@ export function LongFormCinemaShowcase() {
                   poster={activeProject.posterSrc}
                   controls
                   playsInline
+                  muted={isMuted}
                   preload="metadata"
                   onPlay={(e) => {
                     pauseAllOtherVideos(e.currentTarget)
@@ -147,17 +148,17 @@ export function LongFormCinemaShowcase() {
                     type="button"
                     onClick={handleTogglePlay}
                     aria-label={t.examples.longPlayOverlay}
-                    className="group absolute inset-0 flex items-center justify-center bg-[#060A14]/35 transition-colors duration-150 hover:bg-[#060A14]/20"
+                    className="group absolute inset-0 flex items-center justify-center bg-[#060A14]/35 px-4 transition-colors duration-150 hover:bg-[#060A14]/20"
                   >
-                    <span className="inline-flex items-center gap-2.5 rounded-full border border-[#D6E2FF]/25 bg-[#060A14]/85 px-5 py-3 font-mono text-xs font-medium text-[#FFFFFF] transition-transform duration-150 group-hover:scale-105">
-                      <Play className="h-4 w-4 fill-[#2E7BFF] text-[#2E7BFF]" aria-hidden="true" />
+                    <span className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-[#D6E2FF]/25 bg-[#060A14]/85 px-4 py-2.5 font-mono text-xs font-medium text-[#FFFFFF] transition-transform duration-150 group-hover:scale-105 sm:px-5 sm:py-3">
+                      <Play className="h-4 w-4 shrink-0 fill-[#2E7BFF] text-[#2E7BFF]" aria-hidden="true" />
                       <span>{t.examples.longPlayOverlay}</span>
                     </span>
                   </button>
                 )}
               </>
             ) : (
-              <div className="relative flex h-full w-full flex-col justify-between overflow-hidden p-6">
+              <div className="relative flex h-full w-full flex-col justify-between overflow-hidden p-4 sm:p-6">
                 {activeProject.posterSrc && (
                   <img
                     src={activeProject.posterSrc}
@@ -222,7 +223,7 @@ export function LongFormCinemaShowcase() {
           )}
         </SpotlightCard>
 
-        {/* Project Selector Cards (Right Column) */}
+          {/* Project Selector Cards (Right Column) */}
         <div className="flex flex-col gap-4 lg:col-span-4">
           {REAL_LONG_FORM_OUTPUTS.map((project, idx) => {
             const active = project.id === activeProject.id
@@ -232,7 +233,7 @@ export function LongFormCinemaShowcase() {
                 type="button"
                 onClick={() => setSelectedId(project.id)}
                 aria-pressed={active}
-                className={`relative flex flex-col justify-between gap-3 rounded-xl border p-5 text-left transition-colors duration-150 ${
+                className={`relative flex flex-col justify-between gap-3 rounded-xl border p-4 text-left transition-colors duration-150 sm:p-5 ${
                   active
                     ? 'border-[#2E7BFF]/70 bg-[#FFFFFF] dark:border-[#2E7BFF]/60 dark:bg-[#0C1326]'
                     : 'border-[#E2E8F0] bg-[#FFFFFF]/70 hover:border-[#94A3B8] dark:border-[#D6E2FF]/10 dark:bg-[#0C1326]/55 dark:hover:border-[#D6E2FF]/25'
@@ -298,7 +299,7 @@ function ShortReelCard({
 }: ShortCardProps) {
   const { locale, t } = useLanguage()
   const videoRef = useRef<HTMLVideoElement | null>(null)
-  const [isMuted, setIsMuted] = useState(false)
+  const [isMuted, setIsMuted] = useState(true)
   const [previewTick, setPreviewTick] = useState(0)
 
   // Pause HTML5 video if another card becomes active
@@ -355,9 +356,9 @@ function ShortReelCard({
     : -1
 
   return (
-    <div className="studio-card flex flex-col overflow-hidden rounded-xl">
+    <div className="studio-card mx-auto flex h-full w-full max-w-[340px] flex-col overflow-hidden rounded-xl sm:max-w-none">
       {/* 9:16 Vertical Stage */}
-      <div className="relative aspect-[9/16] w-full overflow-hidden bg-[#060A14]">
+      <div className="relative aspect-[9/16] max-h-[520px] w-full overflow-hidden bg-[#060A14] sm:max-h-none">
         {reel.videoSrc ? (
           <video
             ref={videoRef}
@@ -449,12 +450,12 @@ function ShortReelCard({
         )}
 
         {/* Top-right Controls Overlay (Play/Pause + Mute/Unmute) */}
-        <div className="absolute right-3 bottom-3 z-20 flex items-center gap-1.5">
+        <div className="absolute right-3 bottom-3 z-20 flex items-center gap-2">
           <button
             type="button"
             onClick={handleTogglePlay}
             aria-label={isActiveReel ? t.examples.pauseLabel : t.examples.playLabel}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D6E2FF]/25 bg-[#060A14]/85 text-[#FFFFFF] transition-colors duration-150 hover:border-[#2E7BFF] hover:bg-[#2E7BFF]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D6E2FF]/25 bg-[#060A14]/85 text-[#FFFFFF] transition-colors duration-150 hover:border-[#2E7BFF] hover:bg-[#2E7BFF] sm:h-8 sm:w-8"
           >
             {isActiveReel ? (
               <Pause className="h-3.5 w-3.5" aria-hidden="true" />
@@ -466,7 +467,7 @@ function ShortReelCard({
             type="button"
             onClick={handleToggleMute}
             aria-label={isMuted ? t.examples.unmuteLabel : t.examples.muteLabel}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D6E2FF]/25 bg-[#060A14]/85 text-[#FFFFFF] transition-colors duration-150 hover:border-[#2E7BFF]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D6E2FF]/25 bg-[#060A14]/85 text-[#FFFFFF] transition-colors duration-150 hover:border-[#2E7BFF] sm:h-8 sm:w-8"
           >
             {isMuted ? (
               <VolumeX className="h-3.5 w-3.5 text-[#94A3B8]" aria-hidden="true" />
@@ -521,7 +522,7 @@ export function ShortsReelsGrid() {
         </p>
       </div>
 
-      <StaggerGrid className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <StaggerGrid className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         {REAL_SHORTS_OUTPUTS.map((reel) => (
           <StaggerItem key={reel.id}>
             <ShortReelCard

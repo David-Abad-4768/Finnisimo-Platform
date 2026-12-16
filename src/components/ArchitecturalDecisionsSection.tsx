@@ -4,16 +4,16 @@ export function ArchitecturalDecisionsSection() {
   const { t } = useLanguage()
 
   return (
-    <section className="border-b border-[#E2E8F0] py-20 sm:py-24 dark:border-[#D6E2FF]/10">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section className="border-b border-[#E2E8F0] py-14 sm:py-24 dark:border-[#D6E2FF]/10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl space-y-3">
           <p className="font-mono text-xs uppercase tracking-wider text-[#2E7BFF] dark:text-[#5B9BFF]">
             {t.decisions.eyebrow}
           </p>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl dark:text-[#F8FAFC]">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] sm:text-4xl dark:text-[#F8FAFC]">
             {t.decisions.heading}
           </h2>
-          <p className="text-base leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+          <p className="text-sm leading-relaxed text-[#475569] sm:text-base dark:text-[#94A3B8]">
             {t.decisions.description}
           </p>
         </div>

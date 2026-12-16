@@ -9,7 +9,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[#E2E8F0] bg-[#F8FAFC] dark:border-[#D6E2FF]/10 dark:bg-[#060A14]">
-      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-lg space-y-3">
             <SoftFinnWordmark size="sm" />
@@ -18,25 +18,27 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-3.5 lg:items-end">
+          <div className="flex flex-col gap-4 lg:items-end">
             {/* Official Social Icon Links */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center">
               {SOCIAL_CHANNELS.map((channel) => (
                 <a
                   key={channel.id}
                   href={channel.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-[#FFFFFF] px-3 py-1.5 font-mono text-xs text-[#0F172A] transition-colors duration-150 hover:border-[#2E7BFF] dark:border-[#D6E2FF]/15 dark:bg-[#0C1326] dark:text-[#F8FAFC] dark:hover:border-[#60A5FA]"
+                  className="inline-flex min-h-[44px] items-center justify-between gap-2 rounded-lg border border-slate-200 bg-[#FFFFFF] px-3.5 py-2 font-mono text-xs text-[#0F172A] transition-colors duration-150 hover:border-[#2E7BFF] sm:min-h-0 sm:justify-start sm:px-3 sm:py-1.5 dark:border-[#D6E2FF]/15 dark:bg-[#0C1326] dark:text-[#F8FAFC] dark:hover:border-[#60A5FA]"
                 >
-                  <img
-                    src={channel.iconSrc}
-                    alt={channel.name}
-                    className={`h-4 w-4 shrink-0 object-contain ${
-                      channel.invertInDark ? 'dark:invert' : ''
-                    }`}
-                  />
-                  <span>{channel.name}</span>
+                  <span className="inline-flex items-center gap-2">
+                    <img
+                      src={channel.iconSrc}
+                      alt={channel.name}
+                      className={`h-4 w-4 shrink-0 object-contain ${
+                        channel.invertInDark ? 'dark:invert' : ''
+                      }`}
+                    />
+                    <span>{channel.name}</span>
+                  </span>
                   <ArrowUpRight
                     className="h-3 w-3 text-[#64748B] dark:text-[#94A3B8]"
                     aria-hidden="true"

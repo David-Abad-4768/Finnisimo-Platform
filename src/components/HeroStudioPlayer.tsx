@@ -106,11 +106,11 @@ export function HeroStudioPlayer({
 
       <div className="studio-card overflow-hidden rounded-xl">
         {/* Top Tactical HUD Transport Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#E2E8F0] bg-[#F8FAFC]/90 px-4 py-2.5 dark:border-[#D6E2FF]/12 dark:bg-[#080E1E]/90">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC]/90 px-3 py-2.5 sm:px-4 dark:border-[#D6E2FF]/12 dark:bg-[#080E1E]/90">
           <div className="flex flex-wrap items-center gap-2">
             <span
               aria-hidden="true"
-              className={`h-2 w-2 rounded-full ${
+              className={`h-2 w-2 shrink-0 rounded-full ${
                 isPlaying ? 'bg-[#2E7BFF]' : 'bg-[#64748B]'
               }`}
             />
@@ -127,7 +127,7 @@ export function HeroStudioPlayer({
           <div
             role="group"
             aria-label="Aspect ratio"
-            className="inline-flex rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] p-0.5 font-mono text-[10px] dark:border-[#D6E2FF]/15 dark:bg-[#060A14]"
+            className="inline-flex max-w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] p-0.5 font-mono text-[10px] dark:border-[#D6E2FF]/15 dark:bg-[#060A14]"
           >
             {(
               [
@@ -142,7 +142,7 @@ export function HeroStudioPlayer({
                   type="button"
                   onClick={() => setFormat(option.id)}
                   aria-pressed={active}
-                  className={`relative rounded-md px-2.5 py-1 transition-colors duration-150 ${
+                  className={`relative rounded-md px-2 py-1.5 transition-colors duration-150 sm:px-2.5 sm:py-1 ${
                     active
                       ? 'text-[#FFFFFF]'
                       : 'text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
@@ -163,14 +163,14 @@ export function HeroStudioPlayer({
         </div>
 
         {/* Studio Viewport Canvas Stage */}
-        <div className="flex min-h-[340px] items-center justify-center bg-[#050912] px-4 py-5 sm:min-h-[390px] sm:px-5">
+        <div className="flex min-h-[300px] items-center justify-center bg-[#050912] px-3 py-4 sm:min-h-[390px] sm:px-5 sm:py-5">
           <motion.div
             layout
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className={`relative overflow-hidden rounded-lg border border-[#D6E2FF]/15 bg-[#091124] shadow-2xl ${
+            className={`relative flex flex-col overflow-hidden rounded-lg border border-[#D6E2FF]/15 bg-[#091124] shadow-2xl ${
               format === '16:9'
-                ? 'aspect-video w-full'
-                : 'aspect-[9/16] w-[228px] sm:w-[248px]'
+                ? 'min-h-[268px] w-full sm:aspect-video sm:min-h-0'
+                : 'aspect-[9/16] w-full max-w-[236px] sm:w-[248px] sm:max-w-none'
             }`}
           >
             {/* Subtle animated camera pan/zoom optical backdrop */}
@@ -217,10 +217,10 @@ export function HeroStudioPlayer({
 
             {/* Center Animated Editorial Scene */}
             <div
-              className={`relative z-10 flex flex-col justify-between ${
+              className={`relative z-10 flex flex-1 flex-col justify-between ${
                 format === '16:9'
-                  ? 'h-[calc(100%-38px)] px-5 pb-4 pt-3 sm:px-6'
-                  : 'h-[calc(100%-38px)] px-3.5 pb-3.5 pt-3'
+                  ? 'px-4 pb-4 pt-3 sm:px-6'
+                  : 'px-3.5 pb-3.5 pt-3'
               }`}
             >
               <AnimatePresence mode="wait">
@@ -354,13 +354,13 @@ export function HeroStudioPlayer({
         </div>
 
         {/* Scrubbable Timeline Controls */}
-        <div className="border-t border-[#E2E8F0] bg-[#FFFFFF]/90 px-4 py-3 dark:border-[#D6E2FF]/10 dark:bg-[#0B1224]/90">
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="border-t border-[#E2E8F0] bg-[#FFFFFF]/90 px-3 py-3 sm:px-4 dark:border-[#D6E2FF]/10 dark:bg-[#0B1224]/90">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setIsPlaying((p) => !p)}
               aria-label={isPlaying ? t.hero.pauseLabel : t.hero.playLabel}
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#2E7BFF] text-[#FFFFFF] transition-opacity duration-150 hover:opacity-90"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#2E7BFF] text-[#FFFFFF] transition-opacity duration-150 hover:opacity-90 sm:h-8 sm:w-8"
             >
               {isPlaying ? (
                 <Pause className="h-3.5 w-3.5" aria-hidden="true" />
@@ -376,7 +376,7 @@ export function HeroStudioPlayer({
                 setIsPlaying(true)
               }}
               aria-label={t.hero.restartLabel}
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] text-[#0F172A] transition-colors duration-150 hover:border-[#2E7BFF] dark:border-[#D6E2FF]/15 dark:bg-[#111C38] dark:text-[#D6E2FF]"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] text-[#0F172A] transition-colors duration-150 hover:border-[#2E7BFF] sm:h-8 sm:w-8 dark:border-[#D6E2FF]/15 dark:bg-[#111C38] dark:text-[#D6E2FF]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             </button>

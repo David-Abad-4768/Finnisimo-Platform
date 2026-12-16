@@ -3,13 +3,37 @@ import Lenis from 'lenis'
 
 interface SmoothScrollProviderProps {
   pathname: string
+  hash?: string
   children: ReactNode
 }
 
-const STICKY_HEADER_OFFSET = -76
+function getHeaderOffset(): number {
+  const header = document.querySelector('header')
+  const h = header ? Math.min(header.getBoundingClientRect().height, 72) : 64
+  return -(Math.round(h) + 12)
+}
+
+function scrollToElement(
+  el: HTMLElement,
+  lenis: Lenis | null,
+  duration = 0.95,
+) {
+  const offset = getHeaderOffset()
+  if (lenis) {
+    lenis.scrollTo(el, {
+      offset,
+      duration,
+      easing: (t) => 1 - Math.pow(1 - t, 4),
+    })
+  } else {
+    const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY + offset)
+    window.scrollTo({ top, behavior: 'smooth' })
+  }
+}
 
 export function SmoothScrollProvider({
   pathname,
+  hash = '',
   children,
 }: SmoothScrollProviderProps) {
   const lenisRef = useRef<Lenis | null>(null)
@@ -18,17 +42,18 @@ export function SmoothScrollProvider({
     const reducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches
-    if (reducedMotion) return
 
-    const lenis = new Lenis({
-      lerp: 0.085,
-      smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.4,
-      autoRaf: true,
-    })
-
-    lenisRef.current = lenis
+    let lenis: Lenis | null = null
+    if (!reducedMotion) {
+      lenis = new Lenis({
+        lerp: 0.085,
+        smoothWheel: true,
+        syncTouch: false,
+        wheelMultiplier: 0.95,
+        autoRaf: true,
+      })
+      lenisRef.current = lenis
+    }
 
     const handleAnchorClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null
@@ -39,55 +64,62 @@ export function SmoothScrollProvider({
       if (!rawHref) return
 
       // Handle both "#section" and "/#section" when already on "/"
-      let hash = ''
+      let targetHash = ''
       if (rawHref.startsWith('#') && rawHref.length > 1) {
-        hash = rawHref
+        targetHash = rawHref
       } else if (
         rawHref.startsWith('/#') &&
         rawHref.length > 2 &&
         window.location.pathname === '/'
       ) {
-        hash = rawHref.slice(1)
+        targetHash = rawHref.slice(1)
       }
 
-      if (!hash) return
-      const destination = document.querySelector(hash) as HTMLElement | null
+      if (!targetHash) return
+      const destination = document.querySelector(targetHash) as HTMLElement | null
       if (!destination) return
 
       event.preventDefault()
-      window.history.pushState(null, '', hash)
-      lenis.scrollTo(destination, {
-        offset: STICKY_HEADER_OFFSET,
-        duration: 1.05,
-        easing: (t) => 1 - Math.pow(1 - t, 4),
-      })
+      window.history.pushState(null, '', targetHash)
+      scrollToElement(destination, lenisRef.current, 1.0)
     }
 
     document.addEventListener('click', handleAnchorClick)
 
     return () => {
       document.removeEventListener('click', handleAnchorClick)
-      lenis.destroy()
+      if (lenis) {
+        lenis.destroy()
+      }
       lenisRef.current = null
     }
   }, [])
 
-  // Handle route changes cleanly (support hash or reset to top)
+  // Handle route and hash changes cleanly (support cross-route hash or reset to top)
   useEffect(() => {
-    const hash = window.location.hash
-    if (hash && hash.length > 1) {
-      const el = document.querySelector(hash) as HTMLElement | null
-      if (el) {
-        if (lenisRef.current) {
-          lenisRef.current.scrollTo(el, {
-            offset: STICKY_HEADER_OFFSET,
-            duration: 0.9,
-          })
-        } else {
-          el.scrollIntoView({ behavior: 'auto' })
+    const normalizedHash = hash
+      ? hash.startsWith('#')
+        ? hash
+        : `#${hash}`
+      : window.location.hash
+
+    if (normalizedHash && normalizedHash.length > 1) {
+      const attemptScroll = () => {
+        const el = document.querySelector(normalizedHash) as HTMLElement | null
+        if (el) {
+          scrollToElement(el, lenisRef.current, 0.85)
+          return true
         }
-        return
+        return false
       }
+
+      if (!attemptScroll()) {
+        const rafId = window.requestAnimationFrame(() => {
+          attemptScroll()
+        })
+        return () => window.cancelAnimationFrame(rafId)
+      }
+      return
     }
 
     if (lenisRef.current) {
@@ -95,7 +127,7 @@ export function SmoothScrollProvider({
     } else {
       window.scrollTo({ top: 0, behavior: 'auto' })
     }
-  }, [pathname])
+  }, [pathname, hash])
 
   return <>{children}</>
 }

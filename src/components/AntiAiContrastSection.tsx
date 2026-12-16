@@ -15,22 +15,22 @@ export function AntiAiContrastSection() {
   const activeItem = t.antiAi.items[activeIndex] ?? t.antiAi.items[0]!
 
   return (
-    <section className="border-b border-[#E2E8F0] py-20 sm:py-24 dark:border-[#D6E2FF]/10">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section className="border-b border-[#E2E8F0] py-14 sm:py-24 dark:border-[#D6E2FF]/10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionReveal className="max-w-3xl space-y-3">
           <p className="font-mono text-xs uppercase tracking-wider text-[#2E7BFF] dark:text-[#60A5FA]">
             {t.antiAi.eyebrow}
           </p>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl dark:text-[#F8FAFC]">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] sm:text-4xl dark:text-[#F8FAFC]">
             {t.antiAi.heading}
           </h2>
-          <p className="text-base leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+          <p className="text-sm leading-relaxed text-[#475569] sm:text-base dark:text-[#94A3B8]">
             {t.antiAi.description}
           </p>
         </SectionReveal>
 
         {/* Controls Bar: Discipline Tabs + Comparison Mode Switcher */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 sm:mt-10">
           <div
             role="tablist"
             aria-label="Comparison discipline"
@@ -67,7 +67,7 @@ export function AntiAiContrastSection() {
           <div
             role="group"
             aria-label="Comparison view mode"
-            className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-0.5 font-mono text-[11px] dark:border-[#D6E2FF]/12 dark:bg-[#0C1326]"
+            className="inline-flex max-w-full flex-wrap rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-0.5 font-mono text-[11px] dark:border-[#D6E2FF]/12 dark:bg-[#0C1326]"
           >
             {(
               [
@@ -138,7 +138,7 @@ export function AntiAiContrastSection() {
             </div>
 
             <div
-              className={`grid grid-cols-1 gap-6 ${
+              className={`grid grid-cols-1 gap-4 sm:gap-6 ${
                 viewMode === 'compare' ? 'lg:grid-cols-2' : ''
               }`}
             >
@@ -146,7 +146,7 @@ export function AntiAiContrastSection() {
               {(viewMode === 'compare' || viewMode === 'generic') && (
                 <motion.div
                   layout
-                  className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-6 dark:border-[#D6E2FF]/10 dark:bg-[#080E1C]"
+                  className="flex min-w-0 flex-col justify-between rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-4 sm:p-6 dark:border-[#D6E2FF]/10 dark:bg-[#080E1C]"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-2">
@@ -189,8 +189,8 @@ export function AntiAiContrastSection() {
 
               {/* finnisimo-platform side */}
               {(viewMode === 'compare' || viewMode === 'platform') && (
-                <motion.div layout>
-                  <SpotlightCard className="flex h-full flex-col justify-between rounded-xl border-[#2E7BFF]/40 p-6 dark:border-[#2E7BFF]/40">
+                <motion.div layout className="min-w-0">
+                  <SpotlightCard className="flex h-full flex-col justify-between rounded-xl border-[#2E7BFF]/40 p-4 sm:p-6 dark:border-[#2E7BFF]/40">
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2E7BFF] dark:text-[#5B9BFF]">

@@ -60,6 +60,32 @@ export default defineConfig({
   ],
   build: {
     copyPublicDir: false,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return
+          if (id.includes('framer-motion') || id.includes('motion-')) {
+            return 'vendor-motion'
+          }
+          if (id.includes('@tanstack')) {
+            return 'vendor-router'
+          }
+          if (id.includes('lucide-react')) {
+            return 'vendor-icons'
+          }
+          if (id.includes('lenis')) {
+            return 'vendor-lenis'
+          }
+          if (
+            id.includes('/react/') ||
+            id.includes('/react-dom/') ||
+            id.includes('scheduler')
+          ) {
+            return 'vendor-react'
+          }
+        },
+      },
+    },
   },
   preview: {
     host: '0.0.0.0',

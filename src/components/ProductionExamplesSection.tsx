@@ -120,9 +120,9 @@ function InteractiveStoryboardSimulator() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-12">
         {/* Left column: 3 selectable studio cases */}
-        <div className="flex flex-col gap-3 lg:col-span-4">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-4">
           {COMMERCIAL_CASES.map((item) => {
             const copy = t.examples.cases[item.id]
             const isSelected = item.id === activeCase.id
@@ -136,7 +136,7 @@ function InteractiveStoryboardSimulator() {
                   setIsPlaying(true)
                 }}
                 aria-pressed={isSelected}
-                className={`relative rounded-xl border p-5 text-left transition-colors duration-150 ${
+                className={`relative rounded-xl border p-4 text-left transition-colors duration-150 sm:p-5 ${
                   isSelected
                     ? 'border-[#2E7BFF]/60 bg-[#FFFFFF] dark:border-[#2E7BFF]/50 dark:bg-[#0C1326]'
                     : 'border-[#E2E8F0] bg-[#FFFFFF]/70 hover:border-[#94A3B8] dark:border-[#D6E2FF]/10 dark:bg-[#0C1326]/60 dark:hover:border-[#D6E2FF]/25'
@@ -179,8 +179,8 @@ function InteractiveStoryboardSimulator() {
         </div>
 
         {/* Right column: Playable Storyboard Stage + Synced Waveform */}
-        <SpotlightCard className="flex flex-col justify-between rounded-xl lg:col-span-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] bg-[#F8FAFC] px-5 py-3 dark:border-[#D6E2FF]/10 dark:bg-[#0B1224]">
+        <SpotlightCard className="flex min-w-0 flex-col justify-between rounded-xl lg:col-span-8">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 sm:px-5 dark:border-[#D6E2FF]/10 dark:bg-[#0B1224]">
             <div className="flex items-center gap-2">
               <span className="rounded bg-[#2E7BFF]/15 px-2 py-0.5 font-mono text-[10px] font-medium text-[#2E7BFF] dark:text-[#5B9BFF]">
                 {t.examples.interactiveCanvasBadge}
@@ -240,14 +240,14 @@ function InteractiveStoryboardSimulator() {
             </div>
           </div>
 
-          <div className="flex min-h-[340px] items-center justify-center bg-[#060A14] p-6">
+          <div className="flex min-h-[300px] items-center justify-center bg-[#060A14] p-4 sm:min-h-[340px] sm:p-6">
             <motion.div
               layout
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className={`relative flex flex-col justify-between overflow-hidden rounded-lg border border-[#D6E2FF]/15 bg-[#0A1328] p-5 ${
+              className={`relative flex flex-col justify-between overflow-hidden rounded-lg border border-[#D6E2FF]/15 bg-[#0A1328] p-4 sm:p-5 ${
                 activeCase.aspect === '16:9'
-                  ? 'aspect-video w-full max-w-[640px]'
-                  : 'aspect-[9/16] w-[224px] sm:w-[244px]'
+                  ? 'min-h-[250px] w-full max-w-[640px] sm:aspect-video sm:min-h-0'
+                  : 'aspect-[9/16] w-full max-w-[232px] sm:w-[244px] sm:max-w-none'
               }`}
             >
               <div
@@ -310,8 +310,8 @@ function InteractiveStoryboardSimulator() {
             </motion.div>
           </div>
 
-          <div className="border-t border-[#E2E8F0] bg-[#FFFFFF] p-5 dark:border-[#D6E2FF]/10 dark:bg-[#0C1326]">
-            <div className="flex items-center gap-4">
+          <div className="border-t border-[#E2E8F0] bg-[#FFFFFF] p-4 sm:p-5 dark:border-[#D6E2FF]/10 dark:bg-[#0C1326]">
+            <div className="flex items-center gap-3 sm:gap-4">
               <button
                 type="button"
                 onClick={() => setIsPlaying((p) => !p)}
@@ -397,18 +397,18 @@ export function ProductionExamplesSection() {
   return (
     <section
       id="production-examples"
-      className="scroll-mt-20 border-b border-[#E2E8F0] py-20 sm:py-24 dark:border-[#D6E2FF]/10"
+      className="scroll-mt-20 border-b border-[#E2E8F0] py-14 sm:py-24 dark:border-[#D6E2FF]/10"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-5 sm:gap-6 lg:flex-row lg:items-end">
           <SectionReveal className="max-w-3xl space-y-3">
             <p className="font-mono text-xs uppercase tracking-wider text-[#2E7BFF] dark:text-[#60A5FA]">
               {t.examples.eyebrow}
             </p>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl dark:text-[#F8FAFC]">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] sm:text-4xl dark:text-[#F8FAFC]">
               {t.examples.heading}
             </h2>
-            <p className="text-base leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+            <p className="text-sm leading-relaxed text-[#475569] sm:text-base dark:text-[#94A3B8]">
               {t.examples.description}
             </p>
           </SectionReveal>
@@ -417,7 +417,7 @@ export function ProductionExamplesSection() {
           <div
             role="tablist"
             aria-label="Output gallery filter"
-            className="inline-flex flex-wrap rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-1 font-mono text-xs dark:border-[#D6E2FF]/12 dark:bg-[#0C1326]"
+            className="inline-flex max-w-full flex-wrap rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-1 font-mono text-xs dark:border-[#D6E2FF]/12 dark:bg-[#0C1326]"
           >
             {filterTabs.map((tab) => {
               const active = filter === tab.id

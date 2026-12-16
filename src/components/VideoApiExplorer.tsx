@@ -11,6 +11,7 @@ import {
   type CodeTab,
 } from '@/data/apiPresets'
 import { API_SIMULATOR_STEPS } from '@/data/studioDemos'
+import { copyToClipboard } from '@/utils/clipboard'
 
 const CODE_TABS: readonly { id: CodeTab; label: string }[] = [
   { id: 'curl', label: 'cURL' },
@@ -166,12 +167,10 @@ export function VideoApiExplorer({ onPreviewInStudio }: VideoApiExplorerProps) {
   }, [activePreset, simState])
 
   const handleCopyRequest = async () => {
-    try {
-      await navigator.clipboard.writeText(requestSnippet)
+    const ok = await copyToClipboard(requestSnippet)
+    if (ok) {
       setCopiedRequest(true)
       window.setTimeout(() => setCopiedRequest(false), 1800)
-    } catch {
-      // Clipboard unavailable
     }
   }
 
@@ -191,24 +190,24 @@ export function VideoApiExplorer({ onPreviewInStudio }: VideoApiExplorerProps) {
   return (
     <section
       id="video-api"
-      className="scroll-mt-20 border-b border-[#E2E8F0] py-20 sm:py-24 dark:border-[#D6E2FF]/10"
+      className="scroll-mt-20 border-b border-[#E2E8F0] py-14 sm:py-24 dark:border-[#D6E2FF]/10"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionReveal className="max-w-3xl space-y-3">
           <p className="font-mono text-xs uppercase tracking-wider text-[#2E7BFF] dark:text-[#60A5FA]">
             {t.apiExplorer.eyebrow}
           </p>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl dark:text-[#F8FAFC]">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] sm:text-4xl dark:text-[#F8FAFC]">
             {t.apiExplorer.heading}
           </h2>
-          <p className="text-base leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+          <p className="text-sm leading-relaxed text-[#475569] sm:text-base dark:text-[#94A3B8]">
             {t.apiExplorer.description}
           </p>
         </SectionReveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-6 lg:grid-cols-12">
           {/* Left Side: Preset selector + Code Request + Run button */}
-          <div className="flex flex-col gap-5 lg:col-span-7">
+          <div className="flex min-w-0 flex-col gap-4 sm:gap-5 lg:col-span-7">
             {/* Horizontal preset pills with layoutId */}
             <div
               role="tablist"
@@ -257,7 +256,7 @@ export function VideoApiExplorer({ onPreviewInStudio }: VideoApiExplorerProps) {
                   {t.apiExplorer.requestLabel}
                 </span>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <div
                     role="tablist"
                     aria-label="Code language"
@@ -316,7 +315,7 @@ export function VideoApiExplorer({ onPreviewInStudio }: VideoApiExplorerProps) {
 
               <div
                 data-lenis-prevent
-                className="max-h-[340px] overflow-auto bg-[#F8FAFC] p-4 dark:bg-[#070C18]"
+                className="max-h-[340px] w-full max-w-full overflow-auto bg-[#F8FAFC] p-4 dark:bg-[#070C18]"
               >
                 <pre className="font-mono text-xs leading-relaxed">
                   <code>
@@ -347,7 +346,7 @@ export function VideoApiExplorer({ onPreviewInStudio }: VideoApiExplorerProps) {
                   type="button"
                   onClick={runSimulation}
                   disabled={simState === 'running'}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#2E7BFF] px-4 py-2 font-mono text-xs font-medium text-[#FFFFFF] transition-opacity duration-150 hover:opacity-90 disabled:opacity-65"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#2E7BFF] px-4 py-2 font-mono text-xs font-medium text-[#FFFFFF] transition-opacity duration-150 hover:opacity-90 disabled:opacity-65 sm:min-h-0 sm:w-auto"
                 >
                   <Play className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
@@ -363,7 +362,7 @@ export function VideoApiExplorer({ onPreviewInStudio }: VideoApiExplorerProps) {
           </div>
 
           {/* Right Side: Live Execution Stream & Webhook Payload */}
-          <div className="flex flex-col gap-5 lg:col-span-5">
+          <div className="flex min-w-0 flex-col gap-4 sm:gap-5 lg:col-span-5">
             <div className="studio-card flex flex-col overflow-hidden rounded-xl">
               <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 dark:border-[#D6E2FF]/10 dark:bg-[#0B1224]">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-[#19295A] dark:text-[#D6E2FF]">

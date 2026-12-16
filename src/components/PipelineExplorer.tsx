@@ -17,27 +17,27 @@ export function PipelineExplorer() {
   return (
     <section
       id="pipeline-explorer"
-      className="scroll-mt-20 border-b border-[#E2E8F0] py-20 sm:py-24 dark:border-[#D6E2FF]/10"
+      className="scroll-mt-20 border-b border-[#E2E8F0] py-14 sm:py-24 dark:border-[#D6E2FF]/10"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl space-y-3">
           <p className="font-mono text-xs uppercase tracking-wider text-[#2E7BFF] dark:text-[#5B9BFF]">
             {t.pipeline.eyebrow}
           </p>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl dark:text-[#F8FAFC]">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] sm:text-4xl dark:text-[#F8FAFC]">
             {t.pipeline.heading}
           </h2>
-          <p className="text-base leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+          <p className="text-sm leading-relaxed text-[#475569] sm:text-base dark:text-[#94A3B8]">
             {t.pipeline.description}
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-6 lg:grid-cols-12">
           {/* Left column: Selectable stages */}
           <div
             role="tablist"
             aria-label={t.pipeline.stageListLabel}
-            className="studio-card flex flex-col overflow-hidden rounded-xl lg:col-span-5"
+            className="studio-card flex min-w-0 flex-col overflow-hidden rounded-xl lg:col-span-5"
           >
             {PIPELINE_STAGES.map((stage, idx) => {
               const copy = t.pipeline.stages[stage.id]
@@ -96,14 +96,14 @@ export function PipelineExplorer() {
             role="tabpanel"
             id={`stage-panel-${activeStage.id}`}
             aria-labelledby={`stage-tab-${activeStage.id}`}
-            className="studio-card flex flex-col gap-6 rounded-xl p-6 sm:p-7 lg:col-span-7"
+            className="studio-card flex min-w-0 flex-col gap-5 rounded-xl p-4 sm:gap-6 sm:p-6 lg:col-span-7 lg:p-7"
           >
             <div className="space-y-2 border-b border-[#E2E8F0] pb-5 dark:border-[#D6E2FF]/10">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-xs uppercase tracking-wider text-[#2E7BFF] dark:text-[#5B9BFF]">
                   {activeCopy.stepLabel} · {activeCopy.runtimeLabel}
                 </span>
-                <code className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 font-mono text-[11px] text-[#0F172A] dark:border-[#D6E2FF]/12 dark:bg-[#111C38] dark:text-[#D6E2FF]">
+                <code className="max-w-full break-all rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 font-mono text-[11px] text-[#0F172A] dark:border-[#D6E2FF]/12 dark:bg-[#111C38] dark:text-[#D6E2FF]">
                   {activeStage.kafkaTopic}
                 </code>
               </div>

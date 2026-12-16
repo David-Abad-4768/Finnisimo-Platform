@@ -42,7 +42,7 @@ export function SectionReveal({
     <motion.div
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
       className={className}
     >
@@ -52,7 +52,7 @@ export function SectionReveal({
           aria-hidden="true"
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.65, delay: 0.08, ease: EDITORIAL_EASE }}
           className="mt-5 h-px w-full max-w-xs origin-left bg-[#2E7BFF]/40 dark:bg-[#60A5FA]/35"
         />
@@ -72,7 +72,7 @@ export function StaggerGrid({ children, className = '' }: StaggerGridProps) {
       variants={STAGGER_CONTAINER_VARIANTS}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 'some' }}
       className={className}
     >
       {children}

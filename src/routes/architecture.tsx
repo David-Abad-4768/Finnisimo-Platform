@@ -13,30 +13,30 @@ function ArchitecturePage() {
   return (
     <div>
       {/* Header band + Fixed Non-Clipping 5-Stage Topology Grid */}
-      <section className="border-b border-[#E2E8F0] py-14 sm:py-20 dark:border-[#D6E2FF]/10">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section className="border-b border-[#E2E8F0] py-10 sm:py-20 dark:border-[#D6E2FF]/10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-[#475569] transition-colors duration-150 hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs text-[#475569] transition-colors duration-150 hover:text-[#0F172A] sm:min-h-0 dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{arch.backToOverview}</span>
           </Link>
 
-          <div className="mt-6 max-w-3xl space-y-4">
+          <div className="mt-4 max-w-3xl space-y-4 sm:mt-6">
             <p className="font-mono text-xs uppercase tracking-wider text-[#2E7BFF] dark:text-[#5B9BFF]">
               {arch.eyebrow}
             </p>
-            <h1 className="font-display text-4xl font-extrabold leading-tight tracking-[-0.03em] text-[#0F172A] sm:text-5xl dark:text-[#F8FAFC]">
+            <h1 className="font-display text-3xl font-extrabold leading-tight tracking-[-0.03em] text-[#0F172A] sm:text-5xl dark:text-[#F8FAFC]">
               {arch.title}
             </h1>
-            <p className="text-base leading-relaxed text-[#475569] sm:text-lg dark:text-[#94A3B8]">
+            <p className="text-sm leading-relaxed text-[#475569] sm:text-lg dark:text-[#94A3B8]">
               {arch.lead}
             </p>
           </div>
 
           {/* 5-Stage End-to-End Execution Topology (Responsive CSS Grid — Zero Clipping) */}
-          <div className="studio-card mt-12 overflow-hidden rounded-xl">
+          <div className="studio-card mt-8 w-full max-w-full overflow-hidden rounded-xl sm:mt-12">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 font-mono text-[11px] dark:border-[#D6E2FF]/10 dark:bg-[#0B1224]">
               <span className="uppercase tracking-wider text-[#19295A] dark:text-[#D6E2FF]">
                 {arch.flowLabel}
@@ -84,10 +84,10 @@ function ArchitecturePage() {
       <ArchitecturalDecisionsSection />
 
       {/* 03 · Kafka Topology */}
-      <section className="border-b border-[#E2E8F0] py-16 dark:border-[#D6E2FF]/10">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section className="border-b border-[#E2E8F0] py-14 sm:py-16 dark:border-[#D6E2FF]/10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-2">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl dark:text-[#F8FAFC]">
               {arch.topologyHeading}
             </h2>
             <p className="text-sm leading-relaxed text-[#475569] sm:text-base dark:text-[#94A3B8]">
@@ -95,7 +95,10 @@ function ArchitecturePage() {
             </p>
           </div>
 
-          <div className="studio-card mt-8 overflow-x-auto rounded-xl">
+          <div
+            data-lenis-prevent
+            className="studio-card mt-8 w-full max-w-full overflow-x-auto rounded-xl"
+          >
             <table className="w-full min-w-[760px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] font-mono text-[11px] uppercase tracking-wider text-[#475569] dark:border-[#D6E2FF]/10 dark:bg-[#0B1224] dark:text-[#94A3B8]">
@@ -143,10 +146,10 @@ function ArchitecturePage() {
       </section>
 
       {/* 04 · MinIO Bucket Hierarchy */}
-      <section className="border-b border-[#E2E8F0] py-16 dark:border-[#D6E2FF]/10">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section className="border-b border-[#E2E8F0] py-14 sm:py-16 dark:border-[#D6E2FF]/10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-2">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl dark:text-[#F8FAFC]">
               {arch.storageHeading}
             </h2>
             <p className="text-sm leading-relaxed text-[#475569] sm:text-base dark:text-[#94A3B8]">
@@ -154,7 +157,10 @@ function ArchitecturePage() {
             </p>
           </div>
 
-          <div className="studio-card mt-8 overflow-x-auto rounded-xl">
+          <div
+            data-lenis-prevent
+            className="studio-card mt-8 w-full max-w-full overflow-x-auto rounded-xl"
+          >
             <table className="w-full min-w-[740px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] font-mono text-[11px] uppercase tracking-wider text-[#475569] dark:border-[#D6E2FF]/10 dark:bg-[#0B1224] dark:text-[#94A3B8]">
@@ -202,10 +208,10 @@ function ArchitecturePage() {
       </section>
 
       {/* 05 · Model & Runtime Matrix */}
-      <section className="border-b border-[#E2E8F0] py-16 dark:border-[#D6E2FF]/10">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section className="border-b border-[#E2E8F0] py-14 sm:py-16 dark:border-[#D6E2FF]/10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-2">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl dark:text-[#F8FAFC]">
               {arch.inventoryHeading}
             </h2>
             <p className="text-sm leading-relaxed text-[#475569] sm:text-base dark:text-[#94A3B8]">
@@ -213,7 +219,10 @@ function ArchitecturePage() {
             </p>
           </div>
 
-          <div className="studio-card mt-8 overflow-x-auto rounded-xl">
+          <div
+            data-lenis-prevent
+            className="studio-card mt-8 w-full max-w-full overflow-x-auto rounded-xl"
+          >
             <table className="w-full min-w-[780px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] font-mono text-[11px] uppercase tracking-wider text-[#475569] dark:border-[#D6E2FF]/10 dark:bg-[#0B1224] dark:text-[#94A3B8]">
@@ -261,17 +270,17 @@ function ArchitecturePage() {
       </section>
 
       {/* Replayability & Failure Containment */}
-      <section className="border-b border-[#E2E8F0] py-16 dark:border-[#D6E2FF]/10">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+      <section className="border-b border-[#E2E8F0] py-14 sm:py-16 dark:border-[#D6E2FF]/10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl dark:text-[#F8FAFC]">
             {arch.observabilityHeading}
           </h2>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             {arch.observabilityItems.map((item) => (
               <div
                 key={item.title}
-                className="studio-card space-y-2 rounded-xl p-6"
+                className="studio-card space-y-2 rounded-xl p-4 sm:p-6"
               >
                 <h3 className="font-display text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                   {item.title}

@@ -18,11 +18,14 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    scroll-padding-top: 4.5rem;
   }
 
   body {
     background-color: #F8FAFC;
     color: #0F172A;
+    overflow-x: clip;
     transition: background-color 150ms ease, color 150ms ease;
   }
 

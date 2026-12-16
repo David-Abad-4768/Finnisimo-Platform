@@ -34,18 +34,18 @@ export function TechStackSection() {
   return (
     <section
       id="technology-stack"
-      className="scroll-mt-20 border-b border-[#E2E8F0] py-20 sm:py-24 dark:border-[#D6E2FF]/10"
+      className="scroll-mt-20 border-b border-[#E2E8F0] py-14 sm:py-24 dark:border-[#D6E2FF]/10"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-5 sm:gap-6 lg:flex-row lg:items-end">
           <SectionReveal className="max-w-3xl space-y-3">
             <p className="font-mono text-xs font-medium uppercase tracking-wider text-[#2E7BFF] dark:text-[#60A5FA]">
               {t.techStack.eyebrow}
             </p>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl dark:text-[#F8FAFC]">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] sm:text-4xl dark:text-[#F8FAFC]">
               {t.techStack.heading}
             </h2>
-            <p className="text-base leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+            <p className="text-sm leading-relaxed text-[#475569] sm:text-base dark:text-[#94A3B8]">
               {t.techStack.description}
             </p>
           </SectionReveal>
@@ -54,7 +54,7 @@ export function TechStackSection() {
           <div
             role="tablist"
             aria-label={t.techStack.filterAriaLabel}
-            className="inline-flex flex-wrap rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-1 font-mono text-xs dark:border-[#D6E2FF]/12 dark:bg-[#0C1326]"
+            className="inline-flex max-w-full flex-wrap rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-1 font-mono text-xs dark:border-[#D6E2FF]/12 dark:bg-[#0C1326]"
           >
             {filterTabs.map((tab) => {
               const active = filter === tab.id
@@ -88,15 +88,15 @@ export function TechStackSection() {
         {/* Calm 3-Column Static Structured Matrix with gentle stagger */}
         <StaggerGrid
           key={filter}
-          className={`mt-10 grid grid-cols-1 gap-6 ${
-            visiblePillars.length === 1 ? 'max-w-3xl' : 'lg:grid-cols-3'
+          className={`mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-6 ${
+            visiblePillars.length === 1 ? 'max-w-3xl' : 'md:grid-cols-2 lg:grid-cols-3'
           }`}
         >
           {visiblePillars.map((pillar, idx) => (
-            <StaggerItem key={pillar.id}>
+            <StaggerItem key={pillar.id} className="min-w-0">
               <SpotlightCard
                 hudBrackets
-                className="flex h-full flex-col rounded-xl p-6"
+                className="flex h-full flex-col rounded-xl p-4 sm:p-6"
               >
               <div className="border-b border-[#E2E8F0] pb-4 dark:border-[#D6E2FF]/10">
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2E7BFF] dark:text-[#60A5FA]">
